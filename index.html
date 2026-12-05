@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ジビエBBQ in Kimino ｜ Root X（和歌山・紀美野町）</title>
-<meta name="description" content="和歌山・紀美野町の山で獲れた鹿・猪・アナグマを、炭火で。地の野菜を添えて。夜は登録有形文化財の古民家か、星降るバンガローで。少人数・招待制の日帰り／1泊。2026年11月末まで。">
+<title>ジビエBBQ・ぼたん鍋 in Kimino ｜ Root X（和歌山・紀美野町）</title>
+<meta name="description" content="和歌山・紀美野町、Root X のジビエ。冬季限定の猪のぼたん鍋と、炭火のジビエBBQ（2026年の開催は終了）。少人数・招待制。">
 <meta name="robots" content="index,follow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://azurworks.github.io/root-x-bbq/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Root X">
-<meta property="og:title" content="ジビエBBQ in Kimino ｜ Root X">
-<meta property="og:description" content="紀美野の山で獲れた鹿・猪・アナグマを、炭火で。星降る夜は、そのまま泊まれる。少人数・招待制の日帰り／1泊。2026年11月末まで。">
+<meta property="og:title" content="ジビエBBQ・ぼたん鍋 in Kimino ｜ Root X">
+<meta property="og:description" content="冬季限定の猪のぼたん鍋と、炭火のジビエBBQ。和歌山・紀美野町、少人数・招待制。">
 <meta property="og:image" content="https://azurworks.github.io/root-x-bbq/img/og.jpg">
 <meta property="og:url" content="https://azurworks.github.io/root-x-bbq/">
 <meta property="og:locale" content="ja_JP">
@@ -26,11 +26,15 @@
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* 色は役割名で持つ：base / soft / ink / deep / accent（Root X 公式サイト v7 と同じ値） */
+/* 色は役割名で持つ：base / soft / ink / deep / accent（v2・Root X 公式 v7 と同じ値）。
+   構成と部品は v3 で AUREA 型（左に大きな1語・右に写真・細い線・写真タイル）に変えた。
+   .light は生成りの面。中のカードが白になるよう base と soft を入れ替える */
 :root{
+  --cream:#fff;
   --base:#fff; --soft:#f6f5f2; --ink:#111; --deep:#14120f;
   --sub:#555; --mute:#8b8b86; --line:rgba(17,17,17,.12); --line-d:rgba(255,255,255,.16);
   --accent:#ff5a1f;
+  --disp:'Satoshi','Noto Sans JP',sans-serif;
   --font:'Satoshi','Noto Sans JP',system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
   --gut:clamp(20px,4vw,56px);
   --r:18px;
@@ -46,13 +50,17 @@ h1,h2,h3,p,figure{margin:0}
 [hidden]{display:none!important}
 .nw{white-space:nowrap}
 .wrap{max-width:1280px;margin:0 auto;padding-inline:var(--gut)}
+.light{--base:#f6f5f2;--soft:#fff;background:var(--base)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* 小さな番号ラベル（01 — REAL FOOTAGE） */
 .cap{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);line-height:1.6}
 .cap b{color:var(--accent);font-weight:700;margin-right:.9em}
 /* 英字の大見出し。行は固定し、幅が足りないときだけ縮める（縮めてよいのは見出しだけ） */
-.en{display:block;font-weight:900;letter-spacing:-.035em;text-transform:uppercase;line-height:.92;--fs:clamp(42px,7.4vw,104px);font-size:min(var(--fs),calc((100vw - 2*var(--gut))/var(--n,8)))}
+.en{display:block;font-family:var(--disp);font-weight:500;letter-spacing:-.045em;line-height:1;--fs:clamp(44px,7.6vw,112px);font-size:min(var(--fs),calc((100vw - 2*var(--gut))/var(--n,8)))}
 .en .l{display:block;white-space:nowrap}
 .jp{display:block;font-weight:700;letter-spacing:.02em;line-height:1.5;--fs:clamp(21px,2.3vw,30px);font-size:min(var(--fs),calc((100vw - 2*var(--gut))/var(--n,10)))}
 .jp .l{display:block;white-space:nowrap}
@@ -64,37 +72,83 @@ h1,h2,h3,p,figure{margin:0}
 /* ボタン（ピル型・1種類） */
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:.6em;height:54px;padding:0 28px;border-radius:999px;font-weight:700;font-size:15px;letter-spacing:.02em;white-space:nowrap;border:0;cursor:pointer;font-family:inherit;transition:transform .25s,background .25s,color .25s}
 .pill.go{background:var(--accent);color:#fff}
-.pill.dark{background:var(--ink);color:#fff}
+.pill.dark{background:var(--ink);color:var(--base)}
 .pill.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
 .pill .ar{transition:transform .25s}
 .pill:hover .ar{transform:translateX(4px)}
 .pill.go:hover{background:#e84a12}
 
-/* ===== ナビ：浮いた白い角丸バー（Root X 公式と同じ） ===== */
-.nav{position:fixed;top:14px;left:14px;right:14px;z-index:50;height:66px;background:#fff;border-radius:16px;display:flex;align-items:center;gap:36px;padding:0 10px 0 26px;box-shadow:0 2px 20px rgba(0,0,0,.07)}
-.nav .logo img{height:36px;width:auto}
-.nav .links{display:flex;gap:26px;font-size:13.5px;font-weight:500}
-.nav .links a{opacity:.72;transition:opacity .2s}
-.nav .links a:hover{opacity:1}
-.nav .pill{margin-left:auto;height:46px;padding:0 22px;font-size:14px}
-@media(max-width:1000px){.nav .links{display:none}}
-@media(max-width:560px){.nav{top:10px;left:10px;right:10px;height:58px;padding-left:18px}.nav .logo img{height:30px}.nav .pill{height:40px;padding:0 18px;font-size:13px}}
+/* ===== ヒーロー：左に細い線のバー＋大きな1語＋小さな案内、右に写真（参考 AUREA） ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);padding:14px;background:var(--base);min-height:min(100svh,840px)}
+.hero .left{display:flex;flex-direction:column;padding:0 clamp(14px,2vw,30px) 0 clamp(6px,1.6vw,24px);margin-right:14px;border-right:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px;border-bottom:1px solid var(--line)}
+.nav .logo img{height:34px;width:auto}
+.nav .when{font-size:12px;letter-spacing:.06em;color:var(--sub);white-space:nowrap}
+.nav .pill{height:38px;padding:0 18px;font-size:13px}
+.hero .mid{margin-top:auto;padding-top:clamp(40px,6vw,90px)}
+.hero .lab{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:500;line-height:1.5}
+.hero h1{margin-top:4px}
+.hero .word{display:block;width:100%;height:auto;fill:var(--ink)}
+.hero .word text{font-family:'Satoshi','Noto Sans JP',sans-serif;font-weight:500}
+.feat{display:flex;align-items:flex-end;gap:18px;margin-top:auto;padding:clamp(34px,5vw,72px) 0 clamp(8px,1.2vw,18px)}
+.feat .th{flex:none;width:clamp(120px,13vw,190px);aspect-ratio:16/10.6;border-radius:8px;overflow:hidden;background:#0b1738}
+.feat .th img{width:100%;height:100%;object-fit:cover}
+.feat .k{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);line-height:1.6}
+.feat b{display:block;font-size:16px;line-height:1.5;margin:2px 0 12px}
+.feat .lk{display:inline-flex;align-items:center;justify-content:space-between;gap:44px;font-size:13.5px;font-weight:500;line-height:1.5;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.feat .lk span{transition:transform .25s}
+.feat a:hover .lk span{transform:translateX(4px)}
+.hero .shot{position:relative;border-radius:10px;overflow:hidden;background:#ddd;min-height:440px}
+.hero .shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 62%}
+.hero .shot .tagw{position:absolute;left:16px;top:16px;background:#fff;color:var(--ink);border-radius:999px;padding:5px 16px;font-size:13px;font-weight:700;line-height:1.6}
+.hero .shot .tagw i{font-style:normal;color:var(--accent);margin-right:.5em}
+.hero .shot .im{position:absolute;left:12px;bottom:12px;font-size:10px;line-height:1;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.45);padding:5px 8px;border-radius:999px}
+.strip{display:flex;justify-content:space-between;gap:16px;padding:15px clamp(20px,calc(14px + 1.6vw),38px);border-block:1px solid var(--line);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);line-height:1.6}
+@media(max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0;padding:10px}
+  .hero .left{margin-right:0;border-right:0;padding:0 8px}
+  .hero .mid{padding-top:44px}
+  .feat{padding-block:34px 22px}
+  .hero .shot{min-height:0;aspect-ratio:4/4.6}
+  .nav .when{display:none}
+  .strip .c{display:none}
+}
 
-/* ===== ヒーロー：元のイラストバナーをそのまま額装（絵柄は変えない） ===== */
-.hero{padding:94px 14px 0}
-.hero .frame{position:relative;max-width:1320px;margin:0 auto;border-radius:22px;overflow:hidden;background:#0b1738}
-.hero img{width:100%;height:auto}
-.hero .cta{position:absolute;left:0;right:0;bottom:clamp(22px,3.4vw,44px);display:flex;justify-content:center}
-.hero .cta .pill{height:58px;padding:0 34px;font-size:16px;box-shadow:0 14px 34px rgba(0,0,0,.32)}
-@media(max-width:560px){.hero{padding:78px 10px 0}.hero .frame{border-radius:18px}}
+/* ===== 01 冬のぼたん鍋：写真タイルの後ろを大きな文字が通る ===== */
+.mos{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.mos .t{position:relative;z-index:1;aspect-ratio:1/.94;border-radius:10px;background:#ddd url(img/nabe-pot.jpg) no-repeat 50% 50%/cover}
+.mos .t1{grid-area:1/1;background-image:url(img/boar-mark.jpg);background-color:#fff}
+.mos .t2{grid-area:2/2;background-image:url(img/nabe-rose.jpg)}
+.mos .t3{grid-area:2/3}
+.mos .tx{grid-area:1/3/2/5;align-self:center;position:relative;z-index:1}
+.mos .tx .k{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.mos .tx .k b{color:var(--accent);margin-right:.9em}
+.mos .tx h2{font-size:min(clamp(24px,2.6vw,36px),calc((100vw - 2*var(--gut))/11.5));font-weight:700;line-height:1.5;letter-spacing:.01em;margin-bottom:14px}
+.mos .tx h2 .l{display:block;white-space:nowrap}
+.mos .tx p{color:var(--sub);max-width:30em}
+.mos .tx p+p{margin-top:10px;font-size:14px}
+.mos .tx .pill{margin-top:24px;height:50px}
+.mos .mq{position:absolute;z-index:0;left:calc(-1*var(--gut));right:calc(-1*var(--gut));top:75.5%;transform:translateY(-50%);margin:0;overflow:hidden;white-space:nowrap;display:flex;justify-content:space-between;padding-inline:var(--gut);font-weight:500;font-size:clamp(64px,13vw,196px);letter-spacing:-.05em;line-height:1.1;color:#a5a4a0}
+.winter .disc{margin-top:20px}
+@media(max-width:820px){
+  .mos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mos .t{grid-area:auto}
+  .mos .t1{grid-column:1/-1;aspect-ratio:16/10}
+  .mos .tx{grid-area:auto;grid-column:1/-1;order:-2;margin-bottom:8px}
+  .mos .mq{position:static;transform:none;grid-column:1/-1;order:-1;margin-inline:calc(-1*var(--gut));font-size:17.5vw;justify-content:flex-start;gap:.22em}
+}
+
+/* ===== BBQ の面：元のイラストバナーをそのまま額装（絵柄は変えない） ===== */
+.poster{border-radius:20px;overflow:hidden;background:#0b1738;margin-bottom:clamp(44px,6vw,88px)}
+.poster img{width:100%;height:auto}
+@media(max-width:720px){.poster{max-width:420px;margin-inline:auto}}
 
 /* ===== 導入 ===== */
-.lede{padding-block:clamp(56px,7vw,104px) var(--pad)}
+.lede{padding-block:var(--pad)}
 .lede .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,88px);align-items:start;margin-top:clamp(32px,4.4vw,64px)}
 .lede .en{--fs:clamp(44px,9.4vw,150px)}
-.lede h1{font-size:min(clamp(22px,2.4vw,31px),calc((100vw - 2*var(--gut))/14.4));font-weight:700;line-height:1.6;letter-spacing:.02em;margin-bottom:20px}
-.lede h1{margin-bottom:0}
-.lede h1 .l{display:block;white-space:nowrap}
+.lede .h{font-size:min(clamp(22px,2.4vw,31px),calc((100vw - 2*var(--gut))/14.4));font-weight:700;line-height:1.6;letter-spacing:.02em;margin-bottom:0}
+.lede .h .l{display:block;white-space:nowrap}
 .lede .top p{color:var(--sub)}
 @media(max-width:900px){.lede .top{grid-template-columns:minmax(0,1fr);align-items:start}}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(44px,6vw,80px);border-top:1px solid var(--ink)}
@@ -107,7 +161,7 @@ h1,h2,h3,p,figure{margin:0}
 /* ===== 面 ===== */
 section{padding-block:var(--pad)}
 .soft{background:var(--soft)}
-.deep{background:var(--deep);color:#fff}
+.deep{background:var(--deep);color:var(--cream)}
 .deep .cap{color:rgba(255,255,255,.55)}
 .deep .lead{color:rgba(255,255,255,.72)}
 
@@ -128,7 +182,15 @@ section{padding-block:var(--pad)}
 .real .note{margin-top:18px;font-size:13px;color:rgba(255,255,255,.55)}
 @media(max-width:900px){.real .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.clip.w{grid-column:1/-1;aspect-ratio:16/9}.clip.v{aspect-ratio:9/15}.clip .more{display:none}}
 
-/* ===== 02 メニュー ===== */
+/* 肉の一覧（写真なし・細い線の表） */
+.mlist{margin:clamp(44px,6vw,84px) 0 0;border-top:1px solid var(--line-d)}
+.mlist div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:8px clamp(16px,4vw,64px);padding:22px 0;border-bottom:1px solid var(--line-d)}
+.mlist dt{font-size:clamp(19px,2vw,24px);font-weight:700;line-height:1.5}
+.mlist dt small{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.5)}
+.mlist dd{margin:0;color:rgba(255,255,255,.74);align-self:center}
+@media(max-width:700px){.mlist div{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== 02 メニュー（旧・v3 では使っていない） ===== */
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin-bottom:clamp(44px,6vw,80px)}
 .why div{border-top:1px solid var(--ink);padding-top:18px}
 .why .cap{display:block;margin-bottom:10px}
@@ -145,7 +207,7 @@ section{padding-block:var(--pad)}
   .shelf::-webkit-scrollbar{display:none}
   .meat{flex:0 0 74%;scroll-snap-align:start}
 }
-.veg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;margin-top:clamp(28px,4vw,56px);background:var(--base);border-radius:var(--r);padding:14px}
+.veg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;margin-top:clamp(28px,4vw,56px);background:var(--soft);border-radius:var(--r);padding:14px}
 .veg .ph{aspect-ratio:16/9}
 .veg .t{padding:10px clamp(8px,2vw,28px) 14px 4px}
 .veg h3{font-size:20px;margin-bottom:8px}
@@ -157,13 +219,13 @@ section{padding-block:var(--pad)}
 /* ===== 03 行程 ===== */
 .tabs{display:none;background:var(--soft);border-radius:999px;padding:5px;margin-bottom:28px}
 .tabs button{flex:1;height:46px;border:0;border-radius:999px;background:transparent;font:inherit;font-weight:700;font-size:15px;color:var(--sub);cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--base)}
 .flows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,88px)}
 .flow h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:20px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
 .flow h3 small{font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--mute)}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
-.tl time{font-weight:900;font-size:20px;letter-spacing:-.01em;line-height:1.5}
+.tl time{font-weight:500;font-size:21px;letter-spacing:-.02em;line-height:1.45}
 .tl b{display:block;font-size:16px;line-height:1.6}
 .tl span{display:block;color:var(--sub)}
 @media(max-width:820px){
@@ -189,7 +251,7 @@ section{padding-block:var(--pad)}
 .night .im{position:absolute;right:var(--gut);top:-40px;font-size:10px;letter-spacing:.08em;color:rgba(255,255,255,.6)}
 .xp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .xp article{background:rgba(255,255,255,.06);border:1px solid var(--line-d);border-radius:var(--r);padding:26px 24px 28px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.xp time{display:block;font-weight:900;font-size:clamp(34px,3.6vw,48px);letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+.xp time{display:block;font-weight:500;font-size:clamp(36px,3.8vw,52px);letter-spacing:-.04em;line-height:1.1;margin-bottom:14px}
 .xp h3{font-size:18px;line-height:1.5;margin-bottom:8px}
 .xp p{color:rgba(255,255,255,.72)}
 @media(max-width:820px){.xp{grid-template-columns:minmax(0,1fr)}}
@@ -224,13 +286,13 @@ section{padding-block:var(--pad)}
 
 /* ===== 06 料金 ===== */
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.plan{background:var(--base);border-radius:var(--r);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column}
-.plan.main{background:var(--ink);color:#fff}
+.plan{background:var(--soft);border-radius:var(--r);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column}
+.plan.main{background:var(--ink);color:var(--base)}
 .plan .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .plan h3{font-size:20px;line-height:1.5}
 .plan .badge{font-size:12px;font-weight:700;background:var(--accent);color:#fff;border-radius:999px;padding:2px 14px;white-space:nowrap}
-.plan .amt{font-weight:900;font-size:clamp(46px,5.4vw,68px);letter-spacing:-.04em;line-height:1}
-.plan .amt small{font-weight:500;font-size:14px;letter-spacing:0;margin-left:.5em;opacity:.7}
+.plan .amt{font-weight:500;font-size:clamp(48px,5.6vw,72px);letter-spacing:-.045em;line-height:1}
+.plan .amt small{font-family:var(--font);font-weight:500;font-size:14px;letter-spacing:0;margin-left:.5em;opacity:.7}
 .plan .inc{margin:12px 0 22px;opacity:.7}
 .plan dl{margin:0 0 20px;border-top:1px solid var(--line)}
 .plan.main dl{border-color:var(--line-d)}
@@ -293,7 +355,7 @@ footer b{display:block;color:#fff;font-size:15px}
 .dock{position:fixed;left:10px;right:10px;bottom:10px;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border-radius:16px;padding:9px 9px 9px 20px;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(140%);transition:transform .35s}
 .dock.on{transform:none}
 .dock .p{font-size:12px;line-height:1.5;color:rgba(255,255,255,.7)}
-.dock .p b{display:block;color:#fff;font-size:17px;font-weight:900;letter-spacing:-.01em}
+.dock .p b{display:block;color:#fff;font-size:17px;font-weight:700;letter-spacing:-.01em}
 .dock .p b small{font-weight:500;font-size:12px}
 .dock .pill{height:46px;padding:0 22px;font-size:14px}
 @media(max-width:820px){.dock{display:flex}}
@@ -302,6 +364,7 @@ footer b{display:block;color:#fff;font-size:15px}
   html{scroll-behavior:auto}
   .dock,.pill,.pill .ar{transition:none}
 }
+.credit{display:block;margin-top:6px;font-size:10px;opacity:.55}
 /* phrase-wrap (2026-10-29) */
 body { word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
 p, li, dd, td { text-wrap: pretty; }
@@ -330,7 +393,7 @@ p, li, dd, td { text-wrap: pretty; }
    "@type": "WebPage",
    "@id": "https://azurworks.github.io/root-x-bbq/#page",
    "url": "https://azurworks.github.io/root-x-bbq/",
-   "name": "ジビエBBQ in Kimino ｜ Root X（和歌山・紀美野町）",
+   "name": "ジビエBBQ・ぼたん鍋 in Kimino ｜ Root X（和歌山・紀美野町）",
    "inLanguage": "ja",
    "publisher": {
     "@id": "https://azurworks.github.io/root-x-bbq/#org"
@@ -340,29 +403,13 @@ p, li, dd, td { text-wrap: pretty; }
   {
    "@type": "TouristTrip",
    "@id": "https://azurworks.github.io/root-x-bbq/#trip",
-   "name": "ジビエBBQ in Kimino",
-   "description": "和歌山・紀美野町の山で獲れた鹿・猪・アナグマを、地の野菜と一緒に炭火で焼く少人数・招待制のBBQ。日帰りと1泊の2プラン。2026年11月末まで。",
+   "name": "ジビエBBQ・ぼたん鍋 in Kimino",
+   "description": "和歌山・紀美野町の Root X が少人数・招待制で案内するジビエの会。冬季限定の猪のぼたん鍋（日程・料金は未定）と、炭火のジビエBBQ（2026年の開催は11月末で終了）。",
    "touristType": "少人数のグループ・家族",
    "provider": {
     "@id": "https://azurworks.github.io/root-x-bbq/#org"
    },
-   "image": "https://azurworks.github.io/root-x-bbq/img/og.jpg",
-   "offers": [
-    {
-     "@type": "Offer",
-     "name": "日帰りプラン（大人1名）",
-     "price": "10000",
-     "priceCurrency": "JPY",
-     "url": "https://azurworks.github.io/root-x-bbq/#price"
-    },
-    {
-     "@type": "Offer",
-     "name": "1泊プラン（大人1名・大人2名以上）",
-     "price": "25000",
-     "priceCurrency": "JPY",
-     "url": "https://azurworks.github.io/root-x-bbq/#price"
-    }
-   ]
+   "image": "https://azurworks.github.io/root-x-bbq/img/og.jpg"
   },
   {
    "@type": "FAQPage",
@@ -370,10 +417,26 @@ p, li, dd, td { text-wrap: pretty; }
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "料金はいくらですか？",
+     "name": "冬のぼたん鍋は、いつ・いくらで参加できますか？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "日帰りプランは大人1名 ¥10,000（小学生 ¥5,000）、1泊プランは大人1名 ¥25,000（小学生 ¥12,000）です。未就学のお子さまは無料です（お食事は取り分け）。1泊プランは大人2名様以上で承ります。プラネタリウムはご希望の方のみで、観覧料は別途かかります（当日実費）。"
+      "text": "猪のぼたん鍋を、冬季限定でご案内します。日程・料金は、決まりしだいこのページでお知らせします。ご案内をご希望の方は、申込みフォームの備考欄に「冬の鍋の案内希望」とご記入ください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ジビエBBQは、いま申し込めますか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "2026年の開催は、11月末で終了しました。次の開催は、決まりしだいこのページでお知らせします。ご案内をご希望の方は、申込みフォームの備考欄に「BBQの案内希望」とご記入ください。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "BBQの料金はいくらですか？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "2026年のBBQは、日帰りプランが大人1名 ¥10,000（小学生 ¥5,000）、1泊プランは大人1名 ¥25,000（小学生 ¥12,000）です。未就学のお子さまは無料です（お食事は取り分け）。1泊プランは大人2名様以上で承ります。プラネタリウムはご希望の方のみで、観覧料は別途かかります（当日実費）。"
      }
     },
     {
@@ -381,7 +444,7 @@ p, li, dd, td { text-wrap: pretty; }
      "name": "服装・持ち物は？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "動きやすい服装でお越しください。お飲み物は各自お持ち込みください。宿泊の方は、着替えと洗面用具をお持ちください。"
+      "text": "動きやすい服装でお越しください。お飲み物はお持ち込みもできます。宿泊の方は、着替えと洗面用具をお持ちください。"
      }
     },
     {
@@ -413,7 +476,7 @@ p, li, dd, td { text-wrap: pretty; }
      "name": "プラネタリウム・星空ツアーは必ずありますか？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "プラネタリウムはご希望の方だけのご案内で、マストではありません。観覧料は別途かかります（当日実費）。みさと天文台のプラネタリウムは 14:20〜、星空ツアーは 19:20〜です。月・火・水は休館のため、この曜日にお越しの場合はどちらもご案内できません。そのぶん1泊プランの夜は、山あいの本物の星空をゆっくり見上げていただきます（光がほとんど無い場所なので、天気がよければ肉眼でも十分きれいです）。天候によりご覧いただけない場合もあります。開始時刻・休館日・予約状況は変わることがあるため、お申込み時に最新のご案内をします。"
+      "text": "プラネタリウムはご希望の方だけのご案内で、マストではありません。観覧料は別途かかります（当日実費）。みさと天文台のプラネタリウムは 14:20〜、星空ツアーは 19:20〜です。月・火は休館のため、この曜日にお越しの場合はどちらもご案内できません。そのぶん1泊プランの夜は、山あいの本物の星空をゆっくり見上げていただきます（光がほとんど無い場所なので、天気がよければ肉眼でも十分きれいです）。天候によりご覧いただけない場合もあります。開始時刻・休館日・予約状況は変わることがあるため、お申込み時に最新のご案内をします。"
      }
     },
     {
@@ -450,65 +513,91 @@ p, li, dd, td { text-wrap: pretty; }
 <body>
 <script>document.documentElement.classList.add('js')</script>
 
-<header class="nav">
-  <a class="logo" href="#top" aria-label="ジビエBBQ in Kimino トップへ"><img src="img/logo-nav.png" alt="ROOT X" width="704" height="377"></a>
-  <nav class="links" aria-label="ページ内">
-    <a href="#real">当日の様子</a>
-    <a href="#menu">メニュー</a>
-    <a href="#flow">行程</a>
-    <a href="#night">星と焚火</a>
-    <a href="#stays">宿</a>
-    <a href="#price">料金</a>
-    <a href="#access">アクセス</a>
-    <a href="#faq">FAQ</a>
-  </nav>
-  <a class="pill go" href="https://docs.google.com/forms/d/e/1FAIpQLSesosCExqRZ5OeYCKq6XSKlBVNd11a99Fp0Jz39brN5FMAT0g/viewform?usp=header" target="_blank" rel="noopener">申込み <span class="ar" aria-hidden="true">→</span></a>
-</header>
-
 <main>
 
-<!-- ============ HERO（元のイラストバナー。差し替えない） ============ -->
+<!-- ============ HERO（v3：左に大きな1語、右に鍋の写真。元のイラストバナーは左下の案内と BBQ の面に置いた） ============ -->
 <div class="hero" id="top">
-  <div class="frame">
-    <picture>
-      <source media="(max-width:720px)" srcset="img/hero-banner-m.jpg" width="864" height="1821">
-      <img src="img/hero-banner.jpg" alt="ジビエBBQ in Kimino。山を背に、炭火のグリルで焼ける肉と野菜" width="1536" height="900" fetchpriority="high">
-    </picture>
-    <div class="cta"><a class="pill go" href="https://docs.google.com/forms/d/e/1FAIpQLSesosCExqRZ5OeYCKq6XSKlBVNd11a99Fp0Jz39brN5FMAT0g/viewform?usp=header" target="_blank" rel="noopener">申込みは&#8203;こちら <span class="ar" aria-hidden="true">→</span></a></div>
+  <div class="left">
+    <header class="nav">
+      <a class="logo" href="#top" aria-label="トップへ"><img src="img/logo-nav.png" alt="ROOT X" width="704" height="377"></a>
+      <span class="when">Kimino, Wakayama [ Winter 2026–27 ]</span>
+      <a class="pill go" href="https://docs.google.com/forms/d/e/1FAIpQLSesosCExqRZ5OeYCKq6XSKlBVNd11a99Fp0Jz39brN5FMAT0g/viewform?usp=header" target="_blank" rel="noopener">案内を希望 <span class="ar" aria-hidden="true">→</span></a>
+    </header>
+    <div class="mid">
+      <p class="lab"><span>Root X presents</span><span>Winter/</span></p>
+      <h1>
+        <svg class="word" viewBox="0 0 1000 240" aria-hidden="true"><text x="0" y="236" font-size="330" textLength="1000" lengthAdjust="spacingAndGlyphs">GIBIER</text></svg>
+        <span class="sr">ジビエBBQ・ぼたん鍋 in Kimino ｜ Root X</span>
+      </h1>
+    </div>
+    <a class="feat" href="#winter">
+      <span class="th"><img src="img/nabe-rose.jpg" alt="" width="1100" height="734"></span>
+      <span><span class="k">/ Winter only</span><b>冬季限定　ぼたん鍋</b><span class="lk">冬の鍋の&#8203;案内を見る <span aria-hidden="true">→</span></span></span>
+    </a>
+  </div>
+  <div class="shot">
+    <video id="deer" src="media/deer.mp4" poster="media/deer.jpg" muted playsinline preload="auto" aria-label="森の中で、こちらを振り向く鹿の映像"></video>
   </div>
 </div>
+<div class="strip"><span>Root X® Kimino, Wakayama</span><span class="c">↓ Scroll to explore</span><span>Winter only</span></div>
 
-<!-- ============ 導入 ============ -->
-<div class="lede">
+<!-- ============ 01 冬のぼたん鍋（冬季限定） ============ -->
+<section id="winter" class="winter">
   <div class="wrap">
-    <p class="cap" style="margin-bottom:22px"><b>ROOT X PRESENTS</b>Invitation Only</p>
+    <div class="mos">
+      <p class="mq" aria-hidden="true"><span>botan</span><span>nabe</span></p>
+      <div class="t t1" role="img" aria-label="猪のシルエット"></div>
+      <div class="tx">
+        <span class="k"><b>01</b>/ Winter only</span>
+        <h2><span class="l">冬は、猪のぼたん鍋。</span></h2>
+        <p>築300年の&#8203;古民家で、&#8203;あっさりした&#8203;出汁に、ゆず胡椒を&#8203;添えて。&#8203;お好みで、&#8203;ジビエに合う&#8203;ワインも&#8203;セレクトします。&#8203;冬季限定、&#8203;少人数・招待制で&#8203;ご案内します。</p>
+        <p>日程・料金は、&#8203;決まりしだいこの&#8203;ページで&#8203;お知らせします。&#8203;ご案内を&#8203;ご希望の方は、&#8203;申込みフォームの&#8203;備考欄に「冬の鍋の&#8203;案内希望」と&#8203;ご記入ください。</p>
+        <a class="pill line" href="https://docs.google.com/forms/d/e/1FAIpQLSesosCExqRZ5OeYCKq6XSKlBVNd11a99Fp0Jz39brN5FMAT0g/viewform?usp=header" target="_blank" rel="noopener">冬の鍋の&#8203;案内を&#8203;希望する <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+      <div class="t t2" role="img" aria-label="花の形に盛った猪肉と鍋の具材（イメージ写真）"></div>
+      <div class="t t3" role="img" aria-label="猪肉と野菜を盛った鍋（イメージ写真）"></div>
+    </div>
+    <p class="disc">※画像は&#8203;イメージです。</p>
+  </div>
+</section>
+
+<!-- ============ 02 ジビエBBQ（2026年の開催は終了） ============ -->
+<div class="lede light" id="bbq">
+  <div class="wrap">
+    <div class="poster">
+      <picture>
+        <source media="(max-width:720px)" srcset="img/hero-banner-m.jpg" width="864" height="1821">
+        <img src="img/hero-banner.jpg" alt="ジビエBBQ in Kimino。山を背に、炭火のグリルで焼ける肉と野菜" width="1536" height="900" loading="lazy">
+      </picture>
+    </div>
+    <p class="cap" style="margin-bottom:22px"><b>02</b>Gibier BBQ — Invitation Only</p>
     <p class="en" style="--n:5.6" aria-hidden="true"><span class="l">Wild meat.</span><span class="l">Open fire.</span><span class="l">Starry night.</span></p>
     <div class="top">
-      <h1><span class="l">山で獲れたジビエを、炭火で。</span><span class="l">星降る夜は、そのまま泊まれる。</span></h1>
-      <p>Root X が本格スタートする前の、&#8203;今シーズンだけの&#8203;プレビュー体験。&#8203;和歌山・紀美野町の山で&#8203;獲れた&#8203;鹿・猪・アナグマを、地の野菜と&#8203;一緒に&#8203;炭火で&#8203;焼きます。&#8203;ご縁のある方を&#8203;お招きする、&#8203;少人数の&#8203;会です。</p>
+      <h2 class="h"><span class="l">山で獲れたジビエを、炭火で。</span><span class="l">星降る夜は、そのまま泊まれる。</span></h2>
+      <p>2026年の&#8203;開催は、&#8203;11月末で&#8203;終了しました。&#8203;和歌山・紀美野町の山で&#8203;獲れた&#8203;鹿・猪・アナグマを、地の野菜と&#8203;一緒に&#8203;炭火で焼く、&#8203;少人数・招待制の&#8203;会です。夏は、&#8203;近くの川で&#8203;遊ぶこともできます。次の&#8203;開催は、&#8203;決まりしだいこの&#8203;ページで&#8203;お知らせします。</p>
     </div>
     <dl class="facts">
-      <div><dt>Season</dt><dd>11月末まで<small>2026年</small></dd></div>
+      <div><dt>Season</dt><dd>2026年は終了<small>次回は&#8203;決まりしだい&#8203;ご案内</small></dd></div>
       <div><dt>Place</dt><dd>和歌山・紀美野町</dd></div>
       <div><dt>Style</dt><dd>日帰り / 1泊<small>少人数・招待制</small></dd></div>
-      <div><dt>Price</dt><dd>¥10,000〜<small>大人1名・日帰り</small></dd></div>
+      <div><dt>Price</dt><dd>¥10,000〜<small>大人1名・日帰り&#8203;（2026年）</small></dd></div>
     </dl>
   </div>
 </div>
 
-<!-- ============ 01 当日の様子 ============ -->
+<!-- ============ 03 炭火（当日の映像＋肉の一覧。v3 でイメージ写真のカードをやめて1つにまとめた） ============ -->
 <section id="real" class="deep real">
   <div class="wrap">
     <div class="head">
-      <p class="cap"><b>01</b>Real Footage</p>
-      <h2><span class="en" style="--n:7.9"><span class="l">This is real.</span></span><span class="jp" style="--n:17.2"><span class="l">当日の様子。</span><span class="l">イメージではなく、実際の映像です。</span></span></h2>
-      <p class="lead">今シーズン実際に&#8203;開催した回の&#8203;映像です。</p>
+      <p class="cap"><b>03</b>On the Grill</p>
+      <h2><span class="en" style="--n:7.4"><span class="l">On the grill.</span></span><span class="jp" style="--n:15.5"><span class="l">鹿、猪、アナグマ、アライグマ。</span><span class="l">焼きたてを、山の上で。</span></span></h2>
+      <p class="lead">脂の甘い猪、&#8203;赤身の鹿、&#8203;めったに&#8203;出回らない&#8203;アナグマや&#8203;アライグマ。<br>山を見わたすウッドデッキで、その場で&#8203;焼いて&#8203;味わえる。</p>
     </div>
     <div class="grid">
       <figure class="clip w">
         <video src="media/wide.mp4" poster="media/wide.jpg" muted loop playsinline preload="none" aria-label="会場のウッドデッキに並んだ食材の映像"></video>
         <button class="tap" type="button" aria-label="映像を再生する"></button>
-        <figcaption>会場の&#8203;ウッドデッキ。鹿・猪、&#8203;自家製ソーセージ、その日の地の野菜を&#8203;並べた&#8203;ところ。</figcaption>
+        <figcaption>会場の&#8203;ウッドデッキ。鹿・猪、&#8203;ジビエソーセージ、その日の地の野菜を&#8203;並べた&#8203;ところ。</figcaption>
       </figure>
       <figure class="clip v">
         <video src="media/table.mp4" poster="media/table.jpg" muted loop playsinline preload="none" aria-label="焼く前の食卓の映像"></video>
@@ -518,55 +607,19 @@ p, li, dd, td { text-wrap: pretty; }
       <figure class="clip v">
         <video src="media/grill.mp4" poster="media/grill.jpg" muted loop playsinline preload="none" aria-label="炭火で焼いている映像"></video>
         <button class="tap" type="button" aria-label="映像を再生する"></button>
-        <figcaption>炭火へ。<span class="more">自家製ソーセージ、&#8203;ジビエ、&#8203;ピーマンにとうもろこし。</span></figcaption>
+        <figcaption>炭火へ。<span class="more">ジビエソーセージ、&#8203;鹿や猪、&#8203;ピーマンにとうもろこし。</span></figcaption>
       </figure>
     </div>
-    <p class="note">お飲み物は&#8203;各自お持ち込みいただいています。</p>
-  </div>
-</section>
 
-<!-- ============ 02 メニュー ============ -->
-<section id="menu" class="soft">
-  <div class="wrap">
-    <div class="head">
-      <p class="cap"><b>02</b>On the Grill</p>
-      <h2><span class="en" style="--n:7.4"><span class="l">On the grill.</span></span><span class="jp" style="--n:13"><span class="l">紀美野の山の肉を、</span><span class="l">炭火でシンプルに。</span></span></h2>
-      <p class="lead">紀美野の山で&#8203;獲れた&#8203;鹿・猪・アナグマ、&#8203;さらには&#8203;ドイツ仕込みの&#8203;職人が&#8203;つくった&#8203;ソーセージまで。</p>
-    </div>
-
-    <div class="why">
-      <div><span class="cap">Game</span><h3>山のジビエ</h3><p>紀美野の山で&#8203;獲れた&#8203;鹿・猪・アナグマを、命を&#8203;いただく&#8203;ところから。&#8203;ここでしか&#8203;出会えない味を&#8203;炭火で。</p></div>
-      <div><span class="cap">Charcoal</span><h3>炭火と地の野菜</h3><p>季節の&#8203;野菜を、炭の&#8203;遠火で&#8203;じっくり。&#8203;素材の&#8203;甘みを&#8203;引き出す&#8203;シンプルな&#8203;火入れ。</p></div>
-      <div><span class="cap">Stars</span><h3>星空の食卓</h3><p>澄んだ夜空を、&#8203;そのまま&#8203;食後の&#8203;デザートに。&#8203;ご希望が&#8203;あれば、&#8203;天文台の&#8203;プラネタリウムへも。</p></div>
-    </div>
-
-    <div class="shelf">
-      <article class="meat">
-        <div class="ph"><img src="img/sausage.jpg" alt="焼き目のついた自家製ソーセージ（イメージ写真）" loading="lazy" width="1100" height="734"><span class="im">イメージ</span></div>
-        <h3>自家製ソーセージ</h3><p>ドイツ仕込みの&#8203;職人が&#8203;つくった、&#8203;香り高い&#8203;本場の味。</p>
-      </article>
-      <article class="meat">
-        <div class="ph"><img src="img/deer.jpg" alt="赤身の鹿肉のロースト（イメージ写真）" loading="lazy" width="1100" height="734"><span class="im">イメージ</span></div>
-        <h3>鹿肉</h3><p>まるで&#8203;高級な&#8203;牛肉の&#8203;赤身のような肉質。</p>
-      </article>
-      <article class="meat">
-        <div class="ph"><img src="img/badger.jpg" alt="脂ののったアナグマの肉（イメージ写真）" loading="lazy" width="1100" height="734"><span class="im">イメージ</span></div>
-        <h3>アナグマ</h3><p>「ジビエ界で最も&#8203;美味しい」と&#8203;評される&#8203;こともある&#8203;希少な肉。</p>
-      </article>
-      <article class="meat">
-        <div class="ph"><img src="img/raccoon.jpg" alt="アライグマの肉（イメージ写真）" loading="lazy" width="1100" height="734"><span class="im">イメージ</span></div>
-        <h3>アライグマ</h3><p>地鶏のような深い&#8203;旨味と、牛の&#8203;小腸のような&#8203;甘くてとろける脂が特徴。</p>
-      </article>
-    </div>
-
-    <div class="veg">
-      <div class="ph"><img src="img/veg.jpg" alt="なす・ピーマン・玉ねぎ・キャベツ・エリンギなどの地元野菜（イメージ写真）" loading="lazy" width="1280" height="854"><span class="im">イメージ</span></div>
-      <div class="t">
-        <h3>地の野菜</h3>
-        <p>なす・ピーマン・玉ねぎ・キャベツ・とうもろこし・エリンギなど、その&#8203;日いちばんの&#8203;地元野菜を&#8203;たっぷりと。炭の&#8203;遠火で&#8203;引き出す、&#8203;素材そのものの甘み。</p>
-      </div>
-    </div>
-    <p class="disc">※「イメージ」と&#8203;入った&#8203;写真は&#8203;実際の&#8203;写真ではありません&#8203;（実際の&#8203;様子は<a href="#real">当日の映像</a>をご覧ください）。&#8203;お飲み物は&#8203;各自お持ち込みください。&#8203;内容は&#8203;仕入れ・季節により&#8203;変わる&#8203;場合が&#8203;あります。</p>
+    <dl class="mlist" id="menu">
+      <div><dt><small>01</small>鹿肉</dt><dd>まるで&#8203;高級な&#8203;牛肉の&#8203;赤身のような肉質。</dd></div>
+      <div><dt><small>02</small>アナグマ</dt><dd>「ジビエ界で最も&#8203;美味しい」と&#8203;評される&#8203;こともある&#8203;希少な肉。</dd></div>
+      <div><dt><small>03</small>アライグマ</dt><dd>地鶏のような深い&#8203;旨味と、牛の&#8203;小腸のような&#8203;甘くてとろける脂が特徴。</dd></div>
+      <div><dt><small>04</small>ジビエソーセージ</dt><dd>ドイツ仕込みの&#8203;職人が&#8203;つくった、&#8203;香り高い&#8203;本場の味。</dd></div>
+      <div><dt><small>05</small>地の野菜</dt><dd>なす・ピーマン・玉ねぎ・キャベツ・とうもろこし・エリンギなど、その&#8203;日いちばんの&#8203;地元野菜を、炭の&#8203;遠火で&#8203;じっくり。</dd></div>
+      <div><dt><small>06</small>ワイン</dt><dd>お好みで、&#8203;ジビエに合う&#8203;ワインを&#8203;セレクトします。</dd></div>
+    </dl>
+    <p class="note">お飲み物は&#8203;お持ち込みも&#8203;できます。&#8203;内容は&#8203;仕入れ・季節により&#8203;変わる&#8203;場合が&#8203;あります。</p>
   </div>
 </section>
 
@@ -574,7 +627,7 @@ p, li, dd, td { text-wrap: pretty; }
 <section id="flow">
   <div class="wrap">
     <div class="head">
-      <p class="cap"><b>03</b>The Day</p>
+      <p class="cap"><b>04</b>The Day</p>
       <h2><span class="en" style="--n:5"><span class="l">The day.</span></span><span class="jp" style="--n:10"><span class="l">当日の行程。</span><span class="l">日帰りか、1泊か。</span></span></h2>
     </div>
 
@@ -617,7 +670,7 @@ p, li, dd, td { text-wrap: pretty; }
   <div class="wrap">
     <span class="im">写真は&#8203;イメージ</span>
     <div class="head">
-      <p class="cap"><b>04</b>After Dark</p>
+      <p class="cap"><b>05</b>After Dark</p>
       <h2><span class="en" style="--n:6.2"><span class="l">After dark.</span></span><span class="jp" style="--n:12"><span class="l">食べたあとは、</span><span class="l">星と火の時間。</span></span></h2>
     </div>
     <div class="xp">
@@ -626,9 +679,9 @@ p, li, dd, td { text-wrap: pretty; }
       <article><time>21:00</time><h3>焚火と、&#8203;満天の星空</h3><p>日が落ちたら、火を&#8203;囲んで&#8203;ゆっくりと。光の&#8203;少ない&#8203;山あいだから&#8203;見える、&#8203;澄んだ夜空。&#8203;泊まりなら&#8203;朝まで。</p></article>
     </div>
     <div class="obs">
-      <h3><span>月・火・水は休館</span>みさと天文台に&#8203;ついて</h3>
+      <h3><span>月・火は休館</span>みさと天文台に&#8203;ついて</h3>
       <div>
-        <p><strong>プラネタリウムは 14:20〜／星空ツアーは 19:20〜</strong>です。月・火・水は&#8203;休館のため、この&#8203;曜日に&#8203;お越しの&#8203;場合は&#8203;どちらも&#8203;ご案内できません。そのぶん&#8203;1泊プランの夜は、&#8203;山あいの&#8203;本物の&#8203;星空を&#8203;ゆっくり&#8203;見上げていただきます。光が&#8203;ほとんど無い&#8203;場所なので、&#8203;天気が&#8203;よければ&#8203;肉眼でも&#8203;十分きれいです。</p>
+        <p><strong>プラネタリウムは 14:20〜／星空ツアーは 19:20〜</strong>です。月・火は&#8203;休館のため、この&#8203;曜日に&#8203;お越しの&#8203;場合は&#8203;どちらも&#8203;ご案内できません。そのぶん&#8203;1泊プランの夜は、&#8203;山あいの&#8203;本物の&#8203;星空を&#8203;ゆっくり&#8203;見上げていただきます。光が&#8203;ほとんど無い&#8203;場所なので、&#8203;天気が&#8203;よければ&#8203;肉眼でも&#8203;十分きれいです。</p>
         <p>プラネタリウムは&#8203;ご希望の&#8203;方だけの&#8203;ご案内で、&#8203;マストではありません。&#8203;観覧料は&#8203;別途かかります（当日実費）。</p>
         <p>1泊プランで 14:20 のプラネタリウムも&#8203;ご覧に&#8203;なりたい方は、&#8203;早めに&#8203;お越しください&#8203;（天文台に直接&#8203;集合も&#8203;できます）。</p>
         <p>※開始時刻・休館日・予約状況は&#8203;変わることがあります。&#8203;お申込み時に&#8203;最新の&#8203;ご案内を&#8203;します。</p>
@@ -641,7 +694,7 @@ p, li, dd, td { text-wrap: pretty; }
 <section id="stays">
   <div class="wrap">
     <div class="head">
-      <p class="cap"><b>05</b>Two Stays</p>
+      <p class="cap"><b>06</b>Two Stays</p>
       <h2><span class="en" style="--n:6"><span class="l">Two stays.</span></span><span class="jp" style="--n:10"><span class="l">泊まれる、</span><span class="l">2つの舞台。</span></span></h2>
       <p class="lead">どちらも&#8203;日帰り・宿泊が&#8203;選べます。</p>
     </div>
@@ -669,11 +722,12 @@ p, li, dd, td { text-wrap: pretty; }
 </section>
 
 <!-- ============ 06 料金 ============ -->
-<section id="price" class="soft">
+<section id="price" class="light">
   <div class="wrap">
     <div class="head">
-      <p class="cap"><b>06</b>Plans</p>
+      <p class="cap"><b>07</b>Plans</p>
       <h2><span class="en" style="--n:3.6"><span class="l">Plans.</span></span><span class="jp" style="--n:8"><span class="l">プランと料金。</span></span></h2>
+      <p class="lead">ジビエBBQ の2026年の&#8203;料金です。&#8203;次回の内容・&#8203;料金は、&#8203;決まりしだい&#8203;お知らせします。</p>
     </div>
 
     <div class="plans">
@@ -687,7 +741,7 @@ p, li, dd, td { text-wrap: pretty; }
           <div><dt>未就学児</dt><dd>無料</dd></div>
         </dl>
         <p class="pn">※未就学児の&#8203;お食事は&#8203;取り分けと&#8203;なります。<br>※プラネタリウムは&#8203;ご希望の&#8203;方のみ。&#8203;観覧料は&#8203;別途かかります（当日実費）。</p>
-        <a class="pill dark" href="https://docs.google.com/forms/d/e/1FAIpQLSesosCExqRZ5OeYCKq6XSKlBVNd11a99Fp0Jz39brN5FMAT0g/viewform?usp=header" target="_blank" rel="noopener">日帰りで&#8203;申込む <span class="ar" aria-hidden="true">→</span></a>
+        <a class="pill dark" href="https://docs.google.com/forms/d/e/1FAIpQLSesosCExqRZ5OeYCKq6XSKlBVNd11a99Fp0Jz39brN5FMAT0g/viewform?usp=header" target="_blank" rel="noopener">次回の&#8203;案内を&#8203;希望する <span class="ar" aria-hidden="true">→</span></a>
       </div>
       <div class="plan main">
         <div class="hd"><h3>1泊プラン</h3><span class="badge">人気</span></div>
@@ -699,7 +753,7 @@ p, li, dd, td { text-wrap: pretty; }
           <div><dt>未就学児</dt><dd>無料</dd></div>
         </dl>
         <p class="pn">※1泊プランは&#8203;大人2名様以上で&#8203;承ります&#8203;（大人お1人のみの&#8203;ご予約は&#8203;承って&#8203;おりません）。<br>※未就学児の&#8203;お食事は&#8203;取り分けと&#8203;なります。</p>
-        <a class="pill go" href="https://docs.google.com/forms/d/e/1FAIpQLSesosCExqRZ5OeYCKq6XSKlBVNd11a99Fp0Jz39brN5FMAT0g/viewform?usp=header" target="_blank" rel="noopener">1泊で&#8203;申込む <span class="ar" aria-hidden="true">→</span></a>
+        <a class="pill go" href="https://docs.google.com/forms/d/e/1FAIpQLSesosCExqRZ5OeYCKq6XSKlBVNd11a99Fp0Jz39brN5FMAT0g/viewform?usp=header" target="_blank" rel="noopener">次回の&#8203;案内を&#8203;希望する <span class="ar" aria-hidden="true">→</span></a>
       </div>
     </div>
 
@@ -711,7 +765,7 @@ p, li, dd, td { text-wrap: pretty; }
 
     <div class="terms">
       <div><h3>キャンセルに&#8203;ついて</h3><p>3日前まで&#8203;無料／2日前〜前日 50%／当日 100%。&#8203;荒天中止の&#8203;場合は&#8203;全額返金または&#8203;別日振替と&#8203;させていただきます。</p></div>
-      <div><h3>そのほか</h3><p>定員制・少人&#8203;数開催です。&#8203;お飲み物は&#8203;各自お持ち込みください。&#8203;人数・日程は&#8203;お気軽に&#8203;ご相談ください。</p></div>
+      <div><h3>そのほか</h3><p>定員制・少人&#8203;数開催です。&#8203;お飲み物は&#8203;お持ち込みも&#8203;できます。&#8203;人数・日程は&#8203;お気軽に&#8203;ご相談ください。</p></div>
     </div>
   </div>
 </section>
@@ -720,7 +774,7 @@ p, li, dd, td { text-wrap: pretty; }
 <section id="access">
   <div class="wrap">
     <div class="head">
-      <p class="cap"><b>07</b>Access</p>
+      <p class="cap"><b>08</b>Access</p>
       <h2><span class="en" style="--n:4.4"><span class="l">Access.</span></span><span class="jp" style="--n:11"><span class="l">和歌山県・紀美野町へ。</span></span></h2>
     </div>
     <div class="acc">
@@ -744,17 +798,25 @@ p, li, dd, td { text-wrap: pretty; }
 <section id="faq" class="soft">
   <div class="wrap faq-grid">
     <div class="head">
-      <p class="cap"><b>08</b>FAQ</p>
+      <p class="cap"><b>09</b>FAQ</p>
       <h2><span class="en" style="--n:3"><span class="l">FAQ.</span></span><span class="jp" style="--n:8"><span class="l">よくあるご質問。</span></span></h2>
     </div>
     <div class="faq">
       <details>
-        <summary>料金は&#8203;いくらですか？</summary>
-        <div class="a">日帰りプランは&#8203;大人1名 ¥10,000&#8203;（小学生 ¥5,000）、&#8203;1泊プランは&#8203;大人1名 ¥25,000&#8203;（小学生 ¥12,000）です。&#8203;未就学の&#8203;お子さまは&#8203;無料です&#8203;（お食事は&#8203;取り分け）。&#8203;1泊プランは&#8203;大人2名様以上で&#8203;承ります。&#8203;プラネタリウムは&#8203;ご希望の&#8203;方のみで、&#8203;観覧料は&#8203;別途かかります（当日実費）。</div>
+        <summary>冬のぼたん鍋は、&#8203;いつ・いくらで&#8203;参加できますか？</summary>
+        <div class="a">猪のぼたん鍋を、&#8203;冬季限定で&#8203;ご案内します。&#8203;日程・料金は、&#8203;決まりしだいこの&#8203;ページで&#8203;お知らせします。&#8203;ご案内を&#8203;ご希望の方は、&#8203;申込みフォームの&#8203;備考欄に「冬の鍋の&#8203;案内希望」と&#8203;ご記入ください。</div>
+      </details>
+      <details>
+        <summary>ジビエBBQは、&#8203;いま申し込めますか？</summary>
+        <div class="a">2026年の&#8203;開催は、&#8203;11月末で&#8203;終了しました。次の&#8203;開催は、&#8203;決まりしだいこの&#8203;ページで&#8203;お知らせします。&#8203;ご案内を&#8203;ご希望の方は、&#8203;申込みフォームの&#8203;備考欄に&#8203;「BBQの&#8203;案内希望」と&#8203;ご記入ください。</div>
+      </details>
+      <details>
+        <summary>BBQの&#8203;料金は&#8203;いくらですか？</summary>
+        <div class="a">2026年の&#8203;BBQは、&#8203;日帰りプランが&#8203;大人1名 ¥10,000&#8203;（小学生 ¥5,000）、&#8203;1泊プランは&#8203;大人1名 ¥25,000&#8203;（小学生 ¥12,000）です。&#8203;未就学の&#8203;お子さまは&#8203;無料です&#8203;（お食事は&#8203;取り分け）。&#8203;1泊プランは&#8203;大人2名様以上で&#8203;承ります。&#8203;プラネタリウムは&#8203;ご希望の&#8203;方のみで、&#8203;観覧料は&#8203;別途かかります（当日実費）。</div>
       </details>
       <details>
         <summary>服装・持ち物は？</summary>
-        <div class="a">動きやすい&#8203;服装で&#8203;お越しください。&#8203;お飲み物は&#8203;各自お持ち込みください。&#8203;宿泊の方は、&#8203;着替えと&#8203;洗面用具を&#8203;お持ちください。</div>
+        <div class="a">動きやすい&#8203;服装で&#8203;お越しください。&#8203;お飲み物は&#8203;お持ち込みも&#8203;できます。&#8203;宿泊の方は、&#8203;着替えと&#8203;洗面用具を&#8203;お持ちください。</div>
       </details>
       <details>
         <summary>雨の日は&#8203;どうなりますか？</summary>
@@ -770,7 +832,7 @@ p, li, dd, td { text-wrap: pretty; }
       </details>
       <details>
         <summary>プラネタリウム・星空ツアーは必ず&#8203;ありますか？</summary>
-        <div class="a">プラネタリウムは&#8203;ご希望の&#8203;方だけの&#8203;ご案内で、&#8203;マストではありません。&#8203;観覧料は&#8203;別途かかります（当日実費）。&#8203;みさと天文台の&#8203;プラネタリウムは 14:20〜、&#8203;星空ツアーは 19:20〜です。&#8203;月・火・水は&#8203;休館のため、この&#8203;曜日に&#8203;お越しの&#8203;場合は&#8203;どちらも&#8203;ご案内できません。そのぶん&#8203;1泊プランの夜は、&#8203;山あいの&#8203;本物の&#8203;星空を&#8203;ゆっくり&#8203;見上げていただきます（光が&#8203;ほとんど無い&#8203;場所なので、&#8203;天気が&#8203;よければ&#8203;肉眼でも&#8203;十分きれいです）。&#8203;天候により&#8203;ご覧いただけない&#8203;場合も&#8203;あります。&#8203;開始時刻・休館日・予約状況は&#8203;変わることがあるため、&#8203;お申込み時に&#8203;最新の&#8203;ご案内を&#8203;します。</div>
+        <div class="a">プラネタリウムは&#8203;ご希望の&#8203;方だけの&#8203;ご案内で、&#8203;マストではありません。&#8203;観覧料は&#8203;別途かかります（当日実費）。&#8203;みさと天文台の&#8203;プラネタリウムは 14:20〜、&#8203;星空ツアーは 19:20〜です。&#8203;月・火は&#8203;休館のため、この&#8203;曜日に&#8203;お越しの&#8203;場合は&#8203;どちらも&#8203;ご案内できません。そのぶん&#8203;1泊プランの夜は、&#8203;山あいの&#8203;本物の&#8203;星空を&#8203;ゆっくり&#8203;見上げていただきます（光が&#8203;ほとんど無い&#8203;場所なので、&#8203;天気が&#8203;よければ&#8203;肉眼でも&#8203;十分きれいです）。&#8203;天候により&#8203;ご覧いただけない&#8203;場合も&#8203;あります。&#8203;開始時刻・休館日・予約状況は&#8203;変わることがあるため、&#8203;お申込み時に&#8203;最新の&#8203;ご案内を&#8203;します。</div>
       </details>
       <details>
         <summary>キャンセルは&#8203;できますか？</summary>
@@ -788,26 +850,13 @@ p, li, dd, td { text-wrap: pretty; }
   </div>
 </section>
 
-<!-- ============ 次の季節（2026-11-18 オーナー指示・写真はオーナー提供） ============ -->
-<section class="soft" id="winter">
-  <div class="wrap next">
-    <div class="ph"><img src="img/winter-nabe.jpg" alt="炭火にかけた鉄鍋で煮える猪肉と野菜の鍋（イメージ写真）" loading="lazy" width="1280" height="960"><span class="im">イメージ</span></div>
-    <div>
-      <span class="cap"><b>Next Season</b>From December</span>
-      <h2>12月からは、冬の&#8203;ジビエ鍋。</h2>
-      <p>BBQ は11月末まで。&#8203;12月からは、山で&#8203;獲れた猪の&#8203;ぼたん鍋を&#8203;ご案内する&#8203;予定です。</p>
-      <p class="note">日程・料金は&#8203;決まりしだい&#8203;お知らせします。&#8203;ご案内を&#8203;ご希望の方は、&#8203;申込みフォームの&#8203;備考欄に「冬の鍋の&#8203;案内希望」と&#8203;ご記入ください。</p>
-    </div>
-  </div>
-</section>
-
 <!-- ============ 締め ============ -->
 <section class="deep final" id="apply">
   <div class="wrap">
     <p class="cap"><b>限定ご招待</b>Invitation Only</p>
     <p class="en" style="--n:5.4" aria-hidden="true"><span class="l">See you</span><span class="l">by the <em>fire.</em></span></p>
-    <h2 class="jp" style="--n:12"><span class="l">今シーズンの最高の思い出を</span><span class="l">作りませんか。</span></h2>
-    <p class="txt">一般募集ではなく、&#8203;ご縁のある方を&#8203;お招きする&#8203;限定の&#8203;会です。&#8203;日程・人数・会場の&#8203;ご希望を、&#8203;申込みフォームから&#8203;お知らせ&#8203;ください。</p>
+    <h2 class="jp" style="--n:12"><span class="l">冬季限定、</span><span class="l">ぼたん鍋のご案内。</span></h2>
+    <p class="txt">一般募集ではなく、&#8203;ご縁のある方を&#8203;お招きする&#8203;限定の&#8203;会です。&#8203;日程・料金が&#8203;決まりしだい&#8203;ご連絡しますので、&#8203;申込みフォームの&#8203;備考欄に「冬の鍋の&#8203;案内希望」と&#8203;ご記入ください。</p>
     <a class="pill go" href="https://docs.google.com/forms/d/e/1FAIpQLSesosCExqRZ5OeYCKq6XSKlBVNd11a99Fp0Jz39brN5FMAT0g/viewform?usp=header" target="_blank" rel="noopener">申込みフォームへ <span class="ar" aria-hidden="true">→</span></a>
   </div>
 </section>
@@ -816,12 +865,12 @@ p, li, dd, td { text-wrap: pretty; }
 
 <footer>
   <img src="img/logo-white-full.png" alt="ROOT X — BACK TO YOURSELF" width="260" height="228" loading="lazy">
-  <div><b>ジビエBBQ in Kimino</b>和歌山県 紀美野町 ／ 主催：Root X</div>
+  <div><b>ジビエBBQ・ぼたん鍋 in Kimino</b>和歌山県 紀美野町 ／ 主催：Root X<small class="credit">鍋の写真（一部）&#8203;：Raita Futo（CC BY 2.0）／Wikimedia Commons</small></div>
 </footer>
 
 <div class="dock" id="dock">
-  <div class="p"><b>¥10,000〜<small> / 大人1名</small></b>日帰り・1泊｜11月末まで</div>
-  <a class="pill go" href="https://docs.google.com/forms/d/e/1FAIpQLSesosCExqRZ5OeYCKq6XSKlBVNd11a99Fp0Jz39brN5FMAT0g/viewform?usp=header" target="_blank" rel="noopener">申込み <span class="ar" aria-hidden="true">→</span></a>
+  <div class="p"><b>ぼたん鍋<small> / 冬季限定</small></b>日程・料金は&#8203;決まりしだい</div>
+  <a class="pill go" href="https://docs.google.com/forms/d/e/1FAIpQLSesosCExqRZ5OeYCKq6XSKlBVNd11a99Fp0Jz39brN5FMAT0g/viewform?usp=header" target="_blank" rel="noopener">案内を希望 <span class="ar" aria-hidden="true">→</span></a>
 </div>
 
 <script>
@@ -864,6 +913,10 @@ p, li, dd, td { text-wrap: pretty; }
       vids.forEach(function(v){ io.observe(v); });
     }
   }
+
+  /* HERO の鹿：1回だけ再生し、こちらを向いた最後のコマで止める（動きを減らす設定ならポスター＝最後のコマのまま） */
+  var deer = document.getElementById('deer');
+  if (deer && !still) { var pp = deer.play(); if (pp && pp.catch) pp.catch(function(){}); }
 
   /* スマホの固定申込みバー：ヒーローを過ぎたら出し、最後の申込みエリアでは隠す */
   var dock = document.getElementById('dock');
